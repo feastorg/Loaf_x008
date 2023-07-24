@@ -386,10 +386,6 @@
           "+12V",
           "+5V",
           "/3V3",
-          "/CLK",
-          "/CS",
-          "/DI",
-          "/DO",
           "/E_STOP",
           "/I2C_CLK",
           "/I2C_DAT",
@@ -410,9 +406,7 @@
           "unconnected-(A1-Pad28)",
           "unconnected-(A1-Pad3)",
           "unconnected-(A1-Pad8)",
-          "unconnected-(A1-Pad9)",
-          "unconnected-(U1-Pad1)",
-          "unconnected-(U1-Pad8)"
+          "unconnected-(A1-Pad9)"
         ],
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "schematic_color": "rgba(0, 0, 0, 0.000)",
