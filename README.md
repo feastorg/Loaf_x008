@@ -31,7 +31,9 @@ The git history is OSF's: one commit per upload session to node x4yqj, dated to 
 | 2023-01-10 | Enclosure parts (`mechanical/`) |
 | 2023-07-24 | The released board: microSD socket and 1x06 headers removed, silkscreen "R0 2022". Gerbers, the schematic PDF, and revised enclosure tops |
 
-Every revision before 2023-07-24 carries a microSD socket. `firmware/LOAF.ino` dates from the 2022-08-09 upload. It reads four temperatures from a THRM Slice at I²C address 8 and logs them to a microSD card, so it needs that earlier board's SD socket, which the released board does not have.
+Every revision before 2023-07-24 carries a microSD socket. `firmware/LOAF.ino` dates from the 2022-08-09 upload. It requests one temperature from a THRM Slice at I²C address 8 and logs it to a microSD card. Its CSV header names four temperatures, but `temp2` to `temp4` are never read.
+
+**Do not flash `LOAF.ino` onto this board as published.** It uses D4 as the SD card's chip select (`#define chipSelect 4`). On every revision, D4 is the bus SYNC line, slot pin 8, so the sketch drives SYNC on all eight slots. The SD socket's chip select is D8 on the revisions that have one (PCB v1 to v8); the released board has no SD socket. On no revision can the sketch reach a card, and when `SD.begin` fails it halts with SYNC still driven.
 
 ## Papers
 
