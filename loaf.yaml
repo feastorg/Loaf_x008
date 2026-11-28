@@ -1,0 +1,22 @@
+# loaf.yaml: BREAD Loaf manifest, schema 2.0 (bread-infra spec/loaf/loaf-manifest-spec.md)
+schema_version: '2.0'
+id: loaf-x008
+name: Loaf x008 (G1 8-slot backplane)
+summary: First-generation 8-slot BREAD backplane with an on-board Arduino Nano controller. Archived.
+role: hybrid
+status: retired
+hardware:
+  hw_gen_current: 1
+  interface: SI1
+  pcb:
+    layers: 2
+interconnect:
+  slice_slots: 8
+  bus:
+    type: i2c
+metadata:
+  tags:
+  - g1
+  - backplane
+  - arduino-nano
+  - archived
