@@ -31,7 +31,14 @@ The git history is OSF's: one commit per upload session to node x4yqj, dated to 
 | 2023-01-10 | Enclosure parts (`mechanical/`) |
 | 2023-07-24 | The released board: microSD socket and 1x06 headers removed, silkscreen "R0 2022". Gerbers, the schematic PDF, and revised enclosure tops |
 
-Every revision before 2023-07-24 carries a microSD socket. `firmware/LOAF.ino` dates from the 2022-08-09 upload. It reads four temperatures from a THRM Slice at I²C address 8 and logs them to a microSD card, so it needs that earlier board's SD socket, which the released board does not have.
+Every revision before 2023-07-24 carries a microSD socket. `firmware/LOAF.ino` dates from the 2022-08-09 upload. It requests one temperature from a THRM Slice at I²C address 8 and logs it to a microSD card. Its CSV header names four temperatures, but `temp2` to `temp4` are never read.
+
+**Do not flash `LOAF.ino` onto this board as published.** It uses D4 as the SD card's chip select (`#define chipSelect 4`), but D4 is the board's SYNC net on every revision. From the 2022-06-29 upload on, including the released board, SYNC goes to pin 8 of all eight slots, so the sketch drives the bus SYNC line. On the 2022-06-17 and 2022-06-27 boards, slot pins 7 and 8 are not connected. The SD socket's chip select is on D8 instead:
+- 2022-06-17 to 2022-06-30: D8 goes straight to the socket.
+- 2022-08-09: D8 reaches the socket only through whatever is fitted across the two 1x06 headers.
+- The released board has no SD socket.
+
+`SD.begin` drives the chip-select pin as an output. The sketch therefore drives D4 and never drives the card's chip select, which is left floating on D8. If `SD.begin` fails, the sketch halts with D4 still driven.
 
 ## Papers
 
